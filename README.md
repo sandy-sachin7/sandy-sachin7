@@ -1,21 +1,54 @@
-# Santhosh Sachin
+# Santhosh
 
-Backend and systems engineer at Optum, based in Bengaluru. I build data infrastructure, storage tooling, and distributed systems in Rust, Go, and Python.
+Software Engineer at Optum (Backend + Systems + Forward Deployed), based in Bengaluru, India.
 
-## Selected projects
+I work on backend systems, distributed systems, data infrastructure, storage and database internals, agentic AI infrastructure, and developer tooling.
 
-- [deltalens](https://github.com/sandy-sachin7/deltalens) - Read-only Rust analyzer for Delta Lake `_delta_log/` metadata (NDJSON commits, V2 Parquet checkpoints, sidecars, Deletion Vectors, Column Mapping) across local disk, S3, GCS, and Azure. Parses 50,000-file tables in ~111 ms / 89 MB RAM; verified with `cargo-fuzz` and Criterion benchmarks.
-- [pgnative](https://github.com/sandy-sachin7/pgnative) - Native PostgreSQL desktop client in Rust (`egui` + `tokio-postgres`) using server-side `DECLARE`/`FETCH` portals, real `CancelRequest` handling, binary OID decoding, bounded backpressured row streaming, and `testcontainers` integration tests.
-- [shard](https://github.com/sandy-sachin7/shard) - Local-first content-addressed version control for ML artifacts using FastCDC/Rabin chunking, Blake3 hashing, AES-GCM encryption, Ed25519 signed commits, a CRC32 write-ahead log with crash-atomic checkout, and libp2p peer sync.
-- [contextd](https://github.com/sandy-sachin7/contextd) - Local semantic code search daemon combining Tree-sitter AST chunking, ONNX Runtime embeddings, SQLite WAL + `sqlite-vec` + FTS5 hybrid RRF retrieval, and an MCP (`2025-11-25`) stdio server.
+## Current work
 
-## Background
+At Optum (since August 2025), my work spans three overlapping areas:
 
-- Backend Software Engineer at Optum (Python, FastAPI, PostgreSQL, OpenSearch, AWS, Azure, Docker, Kubernetes).
-- Previously AI Research Intern at LAM Research (temporal knowledge graphs, GNNs for supply-chain demand forecasting, Cosmos DB).
-- Open-source contributions across `zellij-org/zellij`, `BerriAI/litellm`, and `galaxy-io/filament`.
+- Enterprise backend systems and microservices built with Python, Go, FastAPI, PostgreSQL, OpenSearch, AWS, Azure, Docker, and Kubernetes.
+- Agentic AI systems for real-world claims workflows, covering MCP tool integration, agentic orchestration, and tool-driven execution.
+- Forward-deployed engineering across application, infrastructure, and integration boundaries, including internal developer tooling for AI-assisted workflows.
+
+I also volunteered as an Alumni Governor during an Optum onboarding bootcamp, mentoring about 80 new hires over three weeks and helping design technical labs and a capstone.
+
+## Flagship projects
+
+### [DeltaLens](https://github.com/sandy-sachin7/deltalens)
+Read-only Delta Lake transaction-log analyzer written in Rust for inspecting, diffing, tracing, and CI-gating tables directly from `_delta_log/` without Spark or a JVM. Handles NDJSON commits, classic and V2 Parquet checkpoints, sidecars, Deletion Vectors, Column Mapping, Liquid Clustering, and schema evolution across local disk, S3, GCS, and Azure.
+
+### [Shard](https://github.com/sandy-sachin7/shard)
+Local-first, content-addressed version control for machine learning artifacts written in Rust, with Python bindings (`shard-py`). Uses FastCDC and Rabin chunking, BLAKE3 hashing, Merkle integrity checks, Ed25519 signed commits, AES-GCM encryption, a CRC32 write-ahead log with crash-atomic checkout, and libp2p peer-to-peer synchronization.
+
+### [Contextd](https://github.com/sandy-sachin7/contextd)
+Local semantic code-search and context daemon in Rust for AI coding agents. Combines Tree-sitter AST-aware chunking, local ONNX Runtime embeddings, SQLite WAL with `sqlite-vec` vector search and FTS5 full-text search, Reciprocal Rank Fusion with recency-aware retrieval, and an MCP stdio server.
+
+## Selected open-source contributions
+
+### Merged
+
+- `zellij-org/zellij` ([PR #5978](https://github.com/zellij-org/zellij/pull/5978), merged Nov 27, 2026): Fixed stale floating-pane pin indicator rendering after toggling or setting pinned state and added `MockScreen` regression tests.
+- `BerriAI/litellm` ([PR #53813](https://github.com/BerriAI/litellm/pull/53813), merged Nov 25, 2026): Added `svg_usage` cost accounting for Responses image-generation tool calls, including usage parsing, model resolution, and tests.
+- `BerriAI/litellm` ([PR #53815](https://github.com/BerriAI/litellm/pull/53815), merged Nov 25, 2026): Fixed `image_edit` markup handling to send markup as a multipart file part and added validation and regression tests.
+
+### Active and open
+
+- `galaxy-io/filament` ([Issue #852](https://github.com/galaxy-io/filament/issues/852), [design proposal](https://github.com/galaxy-io/filament/issues/852#issuecomment-7310954861), proposed remediation): Investigated Arrow batch memory growth during PostgreSQL CDC catch-up on wide rows. Developed a local remediation with schema-aware Arrow buffer reservation, null-inclusive physical byte accounting, a 32 MiB fallback batch cap, decoupled Iceberg batch sizing, reproducible `benchstat` benchmarks, and regression tests. Awaiting maintainer direction before opening a PR.
+- `apache/arrow-rs` ([PR #12418](https://github.com/apache/arrow-rs/pull/12418), open): Detaches `Bytes` buffers stored in Parquet column and page min/max statistics to avoid retaining larger backing allocations.
+
+## Earlier experience
+
+- LAM Research, AI Research Intern: Worked on supply-chain demand forecasting and capacity planning using Graph Neural Networks, Temporal Knowledge Graphs, and Azure Cosmos DB.
+
+## Technologies and interests
+
+- Languages: Rust, Python, Go, SQL.
+- Systems and data: Storage engines, transaction logs, Arrow, Parquet, Delta Lake, PostgreSQL, SQLite, OpenSearch, libp2p.
+- Infrastructure and AI tooling: Docker, Kubernetes, AWS, Azure, MCP, ONNX Runtime, Tree-sitter.
 
 ## Links
 
-- Writing and benchmarks: [sandy-sachin7.github.io](https://sandy-sachin7.github.io)
+- Website: [santhoshsachin.github.io](https://santhoshsachin.github.io)
 - LinkedIn: [linkedin.com/in/santhosh-sachin](https://www.linkedin.com/in/santhosh-sachin/)
